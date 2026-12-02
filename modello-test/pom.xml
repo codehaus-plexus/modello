@@ -18,6 +18,8 @@
       <groupId>org.eclipse.sisu</groupId>
       <artifactId>org.eclipse.sisu.plexus</artifactId>
     </dependency>
+    <!-- Not referenced by this module. Without it consumers resolve the plexus-utils 3.x
+         of Sisu Plexus, whose XML classes duplicate those of plexus-xml. -->
     <dependency>
       <groupId>org.codehaus.plexus</groupId>
       <artifactId>plexus-utils</artifactId>
