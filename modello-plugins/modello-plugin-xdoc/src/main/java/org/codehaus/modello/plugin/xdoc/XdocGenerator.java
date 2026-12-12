@@ -452,7 +452,7 @@ public class XdocGenerator extends AbstractXmlGenerator {
      * @return the String representing the tree model
      */
     private String getModelXmlDescriptor(ModelClass rootModelClass) {
-        return getElementXmlDescriptor(rootModelClass, null, new Stack<>());
+        return getElementXmlDescriptor(rootModelClass, null, new ArrayDeque<>());
     }
 
     /**
@@ -464,7 +464,7 @@ public class XdocGenerator extends AbstractXmlGenerator {
      * @return the String representing the tree model
      * @throws ModelloRuntimeException
      */
-    private String getElementXmlDescriptor(ModelClass modelClass, ModelAssociation association, Stack<String> stack)
+    private String getElementXmlDescriptor(ModelClass modelClass, ModelAssociation association, Deque<String> stack)
             throws ModelloRuntimeException {
         StringBuilder sb = new StringBuilder();
 
