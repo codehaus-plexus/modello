@@ -38,6 +38,7 @@ import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URL;
 import java.net.URLClassLoader;
+import java.nio.file.FileSystemNotFoundException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -229,7 +230,7 @@ public abstract class AbstractModelloJavaGeneratorTest extends AbstractModelloGe
             for (String entry : classPath.trim().split("\\s+")) {
                 try {
                     entries.add(Paths.get(URI.create(entry)).toString());
-                } catch (IllegalArgumentException | java.nio.file.FileSystemNotFoundException e) {
+                } catch (IllegalArgumentException | FileSystemNotFoundException e) {
                     // a relative entry, resolved against the jar itself
                     entries.add(new File(jar.getParentFile(), entry).getAbsolutePath());
                 }

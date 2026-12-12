@@ -25,6 +25,11 @@ import java.lang.annotation.Annotation;
  */
 
 import org.codehaus.modello.plugin.java.AbstractAnnotationsVerifier;
+import javax.persistence.Column;
+import javax.persistence.GeneratedValue;
+import javax.persistence.Id;
+import javax.persistence.SequenceGenerator;
+import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  * @author Brian Demers
@@ -36,13 +41,13 @@ public class AnnotationsVerifier
         throws Exception
     {
         assertAnnotations( "class annotation test", model.Group.class.getAnnotations(),
-                           javax.xml.bind.annotation.XmlRootElement.class );
+                           XmlRootElement.class );
 
         assertAnnotations( "field annotation test", model.Group.class.getDeclaredField( "id" ).getAnnotations(),
-                           javax.persistence.Id.class, javax.persistence.SequenceGenerator.class,
-                           javax.persistence.GeneratedValue.class, javax.persistence.Column.class );
+                           Id.class, SequenceGenerator.class,
+                           GeneratedValue.class, Column.class );
 
         assertAnnotations( "interface annotation test", model.SimpleInterface.class.getAnnotations(),
-                           javax.xml.bind.annotation.XmlRootElement.class );
+                           XmlRootElement.class );
     }
 }
