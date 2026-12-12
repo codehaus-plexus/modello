@@ -66,6 +66,8 @@ package org.codehaus.modello.plugin.java.javasource;
  * SOFTWARE.
  */
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.io.Writer;
 
 /**
@@ -260,7 +262,8 @@ public class JSourceWriter extends Writer {
             ensureIndent();
             try {
                 out.write(String.valueOf(f));
-            } catch (java.io.IOException ioe) {
+            } catch (IOException ioe) {
+                throw new UncheckedIOException(ioe);
             }
             linefeed();
             addIndentation = true;
@@ -272,7 +275,8 @@ public class JSourceWriter extends Writer {
             ensureIndent();
             try {
                 out.write(String.valueOf(l));
-            } catch (java.io.IOException ioe) {
+            } catch (IOException ioe) {
+                throw new UncheckedIOException(ioe);
             }
             linefeed();
             addIndentation = true;
@@ -284,7 +288,8 @@ public class JSourceWriter extends Writer {
             ensureIndent();
             try {
                 out.write(String.valueOf(i));
-            } catch (java.io.IOException ioe) {
+            } catch (IOException ioe) {
+                throw new UncheckedIOException(ioe);
             }
             linefeed();
             addIndentation = true;
@@ -296,7 +301,8 @@ public class JSourceWriter extends Writer {
             ensureIndent();
             try {
                 out.write(String.valueOf(d));
-            } catch (java.io.IOException ioe) {
+            } catch (IOException ioe) {
+                throw new UncheckedIOException(ioe);
             }
             linefeed();
             addIndentation = true;
@@ -308,7 +314,8 @@ public class JSourceWriter extends Writer {
             ensureIndent();
             try {
                 out.write(obj.toString());
-            } catch (java.io.IOException ioe) {
+            } catch (IOException ioe) {
+                throw new UncheckedIOException(ioe);
             }
             linefeed();
             addIndentation = true;
@@ -321,7 +328,8 @@ public class JSourceWriter extends Writer {
                 ensureIndent();
                 try {
                     out.write(string);
-                } catch (java.io.IOException ioe) {
+                } catch (IOException ioe) {
+                    throw new UncheckedIOException(ioe);
                 }
             }
 
@@ -335,7 +343,8 @@ public class JSourceWriter extends Writer {
             ensureIndent();
             try {
                 out.write(chars);
-            } catch (java.io.IOException ioe) {
+            } catch (IOException ioe) {
+                throw new UncheckedIOException(ioe);
             }
             linefeed();
             addIndentation = true;
@@ -347,7 +356,8 @@ public class JSourceWriter extends Writer {
             ensureIndent();
             try {
                 out.write(String.valueOf(b));
-            } catch (java.io.IOException ioe) {
+            } catch (IOException ioe) {
+                throw new UncheckedIOException(ioe);
             }
             linefeed();
             addIndentation = true;
@@ -359,7 +369,8 @@ public class JSourceWriter extends Writer {
             ensureIndent();
             try {
                 out.write(c);
-            } catch (java.io.IOException ioe) {
+            } catch (IOException ioe) {
+                throw new UncheckedIOException(ioe);
             }
             linefeed();
             addIndentation = true;
@@ -374,7 +385,8 @@ public class JSourceWriter extends Writer {
     public void close() {
         try {
             out.close();
-        } catch (java.io.IOException ioe) {
+        } catch (IOException ioe) {
+            throw new UncheckedIOException(ioe);
         }
     } // -- close
 
@@ -382,7 +394,8 @@ public class JSourceWriter extends Writer {
     public void flush() {
         try {
             out.flush();
-        } catch (java.io.IOException ioe) {
+        } catch (IOException ioe) {
+            throw new UncheckedIOException(ioe);
         }
     } // -- flush
 
@@ -392,7 +405,8 @@ public class JSourceWriter extends Writer {
             ensureIndent();
             try {
                 out.write(s, off, len);
-            } catch (java.io.IOException ioe) {
+            } catch (IOException ioe) {
+                throw new UncheckedIOException(ioe);
             }
             if (autoflush) {
                 flush();
@@ -406,7 +420,8 @@ public class JSourceWriter extends Writer {
             ensureIndent();
             try {
                 out.write(s);
-            } catch (java.io.IOException ioe) {
+            } catch (IOException ioe) {
+                throw new UncheckedIOException(ioe);
             }
             if (autoflush) {
                 flush();
@@ -420,7 +435,8 @@ public class JSourceWriter extends Writer {
             ensureIndent();
             try {
                 out.write(buf);
-            } catch (java.io.IOException ioe) {
+            } catch (IOException ioe) {
+                throw new UncheckedIOException(ioe);
             }
             if (autoflush) {
                 flush();
@@ -434,7 +450,8 @@ public class JSourceWriter extends Writer {
             ensureIndent();
             try {
                 out.write(c);
-            } catch (java.io.IOException ioe) {
+            } catch (IOException ioe) {
+                throw new UncheckedIOException(ioe);
             }
             if (autoflush) {
                 flush();
@@ -448,7 +465,8 @@ public class JSourceWriter extends Writer {
             ensureIndent();
             try {
                 out.write(buf, off, len);
-            } catch (java.io.IOException ioe) {
+            } catch (IOException ioe) {
+                throw new UncheckedIOException(ioe);
             }
             if (autoflush) {
                 flush();
@@ -482,7 +500,8 @@ public class JSourceWriter extends Writer {
             for (int i = 0; i < tabLevel; i++) {
                 out.write(tab);
             }
-        } catch (java.io.IOException ioe) {
+        } catch (IOException ioe) {
+            throw new UncheckedIOException(ioe);
         }
     } // -- writeIndent
 
@@ -503,7 +522,8 @@ public class JSourceWriter extends Writer {
     private void linefeed() {
         try {
             out.write(lineSeparator);
-        } catch (java.io.IOException ioe) {
+        } catch (IOException ioe) {
+            throw new UncheckedIOException(ioe);
         }
     } // -- linefeed
 
