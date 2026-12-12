@@ -67,6 +67,7 @@ package org.codehaus.modello.plugin.java.javasource;
  */
 
 import java.io.File;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -587,7 +588,7 @@ public abstract class JStructure extends JType {
         JSourceWriter jsw = null;
         try {
             jsw = new JSourceWriter(Files.newBufferedWriter(file.toPath()));
-        } catch (java.io.IOException ioe) {
+        } catch (IOException ioe) {
             System.out.println("unable to create class file: " + filename);
             return;
         }

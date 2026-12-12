@@ -27,6 +27,7 @@ import org.codehaus.modello.verifier.Verifier;
 import org.junit.jupiter.api.Assertions;
 import java.io.*;
 import org.codehaus.plexus.util.FileUtils;
+import org.codehaus.modello.test.maven.convert.ConverterTool;
 
 public class ConvertersVerifier
     extends Verifier
@@ -38,7 +39,7 @@ public class ConvertersVerifier
 
         File file = new File( "src/test/verifiers/converters/input.xml" );
 
-        org.codehaus.modello.test.maven.convert.ConverterTool convert = new org.codehaus.modello.test.maven.convert.ConverterTool();
+        ConverterTool convert = new ConverterTool();
         org.codehaus.modello.test.maven.v3_0_0.Model modelV3 = convert.convertFromFile_v3_0_0( file );
         StringWriter sw = new StringWriter();
         org.codehaus.modello.test.maven.v3_0_0.io.stax.MavenStaxWriter writerV3 = new org.codehaus.modello.test.maven.v3_0_0.io.stax.MavenStaxWriter();

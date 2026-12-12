@@ -66,6 +66,8 @@ import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.io.Serializable;
+import java.rmi.Remote;
 
 /**
  * @author Herve Boutemy
@@ -266,11 +268,11 @@ public class FeaturesJavaVerifier
         }
 
         // interfaces feature
-        if ( !java.io.Serializable.class.isAssignableFrom( InterfacesFeature.class ) )
+        if ( !Serializable.class.isAssignableFrom( InterfacesFeature.class ) )
         {
             throw new VerifierException( "InterfacesFeature should implement java.io.Serializable" );
         }
-        if ( !java.rmi.Remote.class.isAssignableFrom( InterfacesFeature.class ) )
+        if ( !Remote.class.isAssignableFrom( InterfacesFeature.class ) )
         {
             throw new VerifierException( "InterfacesFeature should implement java.rmi.Remote" );
         }
