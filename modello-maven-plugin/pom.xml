@@ -236,6 +236,40 @@
       </build>
     </profile>
     <profile>
+      <!-- The Groovy 4 bundled with maven-invoker-plugin cannot read Java 28 class files. -->
+      <id>jdk28-groovy</id>
+      <activation>
+        <jdk>[28,)</jdk>
+      </activation>
+      <build>
+        <pluginManagement>
+          <plugins>
+            <plugin>
+              <groupId>org.apache.maven.plugins</groupId>
+              <artifactId>maven-invoker-plugin</artifactId>
+              <dependencies>
+                <dependency>
+                  <groupId>org.apache.groovy</groupId>
+                  <artifactId>groovy</artifactId>
+                  <version>5.1.4</version>
+                </dependency>
+                <dependency>
+                  <groupId>org.apache.groovy</groupId>
+                  <artifactId>groovy-json</artifactId>
+                  <version>5.1.4</version>
+                </dependency>
+                <dependency>
+                  <groupId>org.apache.groovy</groupId>
+                  <artifactId>groovy-xml</artifactId>
+                  <version>5.1.4</version>
+                </dependency>
+              </dependencies>
+            </plugin>
+          </plugins>
+        </pluginManagement>
+      </build>
+    </profile>
+    <profile>
       <id>reporting</id>
       <build>
         <plugins>
