@@ -251,17 +251,17 @@
                 <dependency>
                   <groupId>org.apache.groovy</groupId>
                   <artifactId>groovy</artifactId>
-                  <version>5.1.4</version>
+                  <version>6.0.2</version>
                 </dependency>
                 <dependency>
                   <groupId>org.apache.groovy</groupId>
                   <artifactId>groovy-json</artifactId>
-                  <version>5.1.4</version>
+                  <version>6.0.2</version>
                 </dependency>
                 <dependency>
                   <groupId>org.apache.groovy</groupId>
                   <artifactId>groovy-xml</artifactId>
-                  <version>5.1.4</version>
+                  <version>6.0.2</version>
                 </dependency>
               </dependencies>
             </plugin>
