@@ -8,6 +8,9 @@ reactor has `modello-core`, `modello-maven-plugin`, `modello-plugins` (one modul
 
 ## Build and test
 
+For generator changes, compare output for the same model before and after the edit. Compile the
+generated sources with the affected plugin’s tests.
+
 - `mvn verify` builds and runs the unit tests. The invoker integration tests of
   `modello-maven-plugin` run only under `-Prun-its`.
 - Run `mvn spotless:apply` on JDK 17 to 21 before pushing; CI fails on formatting otherwise.
@@ -23,8 +26,7 @@ reactor has `modello-core`, `modello-maven-plugin`, `modello-plugins` (one modul
 
 ## Documentation updates
 
-A change that users or contributors can notice ships with the documentation it affects, in the
-same pull request. A refactor with no visible effect needs none.
+Update affected docs in the same PR for user or contributor changes. Internal refactors need no docs.
 
 - A goal added, renamed or removed in `modello-maven-plugin`: the goal list in
   `modello-maven-plugin/src/site/markdown/index.md`, and `usage.md` or the example page if the
