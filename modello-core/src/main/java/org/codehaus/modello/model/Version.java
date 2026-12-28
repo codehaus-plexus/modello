@@ -181,13 +181,9 @@ public class Version implements Comparable<Version> {
     public boolean inside(VersionRange range) {
         if (range.getFromVersion().equals(this)) {
             return true;
-        } else if ((this.greaterThan(range.getFromVersion())) && (this.lesserThan(range.getToVersion()))) {
-            return true;
-        } else if (this.equals(range.getFromVersion()) || this.equals(range.getToVersion())) {
-            return true;
         }
-
-        return false;
+        return (greaterThan(range.getFromVersion()) && lesserThan(range.getToVersion()))
+                || equals(range.getToVersion());
     }
 
     // ----------------------------------------------------------------------
