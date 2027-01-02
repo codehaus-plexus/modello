@@ -389,7 +389,6 @@ public class StaxReaderGenerator extends AbstractStaxGenerator {
 
         jClass.addImport("javax.xml.stream.*");
 
-        jClass.addImport("org.codehaus.plexus.util.IOUtil");
         jClass.addImport("org.codehaus.plexus.util.xml.XmlStreamReader");
 
         JMethod method = new JMethod("read", new JClass("Object"), null);
@@ -406,19 +405,12 @@ public class StaxReaderGenerator extends AbstractStaxGenerator {
         JSourceCode sc = method.getSourceCode();
 
         sc.add("String modelVersion;");
-        sc.add("Reader reader = new XmlStreamReader( f );");
-
-        sc.add("try");
+        sc.add("try ( Reader reader = new XmlStreamReader( f ) )");
         sc.add("{");
         sc.addIndented("modelVersion = determineVersion( reader );");
         sc.add("}");
-        sc.add("finally");
-        sc.add("{");
-        sc.addIndented("IOUtil.close( reader );");
-        sc.add("}");
 
-        sc.add("reader = new XmlStreamReader( f );");
-        sc.add("try");
+        sc.add("try ( Reader reader = new XmlStreamReader( f ) )");
         sc.add("{");
         sc.indent();
 
@@ -442,10 +434,6 @@ public class StaxReaderGenerator extends AbstractStaxGenerator {
         sc.add("}");
 
         sc.unindent();
-        sc.add("}");
-        sc.add("finally");
-        sc.add("{");
-        sc.addIndented("IOUtil.close( reader );");
         sc.add("}");
 
         // ----------------------------------------------------------------------
